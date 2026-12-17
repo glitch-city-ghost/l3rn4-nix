@@ -34,15 +34,15 @@ http:
     mihomo-service:
       loadBalancer:
         servers:
-          # Идем через host.docker.internal на порт 9090
-          - url: "http://host.docker.internal:9090"
+          # mihomo controller слушает host loopback (mihomo/config.yaml)
+          - url: "http://127.0.0.1:9090"
 
     hydr4-agent:
       loadBalancer:
         servers:
-          - url: "http://hydr4-agent:4096"
+          - url: "http://127.0.0.1:4096"
 
     hydr4-gateway:
       loadBalancer:
         servers:
-          - url: "http://hydr4-gateway:3001"
+          - url: "http://127.0.0.1:3001"

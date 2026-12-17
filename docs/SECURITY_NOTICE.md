@@ -26,8 +26,10 @@ The `mihomo` systemd service runs with `CAP_DAC_OVERRIDE` to bypass file permiss
 
 ### 5. Traefik uses the File Provider (No Docker API Access)
 Traefik does **not** have access to the Docker socket (`/var/run/docker.sock`) and no longer uses `docker-socket-proxy` or the Docker provider. All routes are declared statically in `traefik/dynamic/routes.yaml` and loaded through the file provider.
-* **Risk:** A new container does not become reachable until its router and service are added to `traefik/dynamic/routes.yaml`. There is no automatic Docker-label discovery.
-* **Mitigation:** Docker API access is completely removed from Traefik. The socket proxy container is gone, so workloads on `traefik-net` cannot reach a read-only Docker API and inspect other containers. Traefik still runs with `no-new-privileges:true`.
+
+Traefik runs in the host network namespace (`--network=host`) so it can reach services published on host loopback (`127.0.0.1`). Its entrypoints are pinned to loopback (`127.0.0.1:80` and `127.0.0.1:8080`), so ingress is not exposed to the LAN.
+* **Risk:** A new container does not become reachable until its router and service are added to `traefik/dynamic/routes.yaml`. There is no automatic Docker-label discovery. Because Traefik shares the host network namespace, it has the host's network view.
+* **Mitigation:** Traefik has no Docker API access, no Docker socket mount, and runs with `no-new-privileges:true`. The file provider is mounted read-only, and only loopback-bound entrypoints are reachable.
 
 ---
 *By using this configuration, you acknowledge these design decisions.*
