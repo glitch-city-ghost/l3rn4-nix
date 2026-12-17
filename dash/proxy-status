@@ -9,7 +9,7 @@
 #   proxy-status -i 5         # refresh every 5 seconds
 #
 # Env:
-#   MIHOMO_API          http://172.17.0.1:9090 http://127.0.0.1:9090
+#   MIHOMO_API          http://127.0.0.1:9090
 #   MIHOMO_SECRET       ""            (external-controller secret)
 #   MIHOMO_SECRET_FILE  ~/.config/l3rn4/mihomo.secret
 #   MIHOMO_PROXY_URL    http://127.0.0.1:7890
@@ -18,7 +18,7 @@
 # ==========================================================
 set -uo pipefail
 
-DEFAULT_API="http://172.17.0.1:9090 http://127.0.0.1:9090"
+DEFAULT_API="http://127.0.0.1:9090"
 API_LIST=()
 IFS=', ' read -r -a API_LIST <<<"${MIHOMO_API:-$DEFAULT_API}"
 [[ -n ${API_LIST[0]:-} ]] || API_LIST=("http://127.0.0.1:9090")

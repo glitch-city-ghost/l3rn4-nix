@@ -158,7 +158,7 @@ so the environment can be tuned there too:
 
 ```bash
 export MIHOMO_GROUP="SMART-FALLBACK"
-export MIHOMO_API="http://172.17.0.1:9090 http://127.0.0.1:9090"
+export MIHOMO_API="http://127.0.0.1:9090"
 ```
 
 If the proxy pane says `auth required`, put the controller secret there too
