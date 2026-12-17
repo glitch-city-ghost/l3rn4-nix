@@ -2,7 +2,7 @@
 
 {
   environment.systemPackages = with pkgs; [
-    curl wget jq gh openssl yq ripgrep fd bat eza fzf zoxide htop python3 nodejs tree ncdu
+    curl wget jq gh openssl yq ripgrep fd bat eza fzf zoxide htop python3 nodejs tree ncdu yazi
   ];
 
   programs.direnv = {
